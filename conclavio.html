@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONCLAVIO — Memecoin Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --card: #13131c;
+  --border: rgba(120,80,255,0.15);
+  --border2: rgba(120,80,255,0.35);
+  --accent: #7c3aed;
+  --accent2: #a855f7;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --text: #f0eeff;
+  --muted: #8878aa;
+  --mono: 'Space Mono', monospace;
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-wordmark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--display);
+  font-size: clamp(80px, 18vw, 200px);
+  color: rgba(124,58,237,0.045);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124,58,237,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+}
+
+.bg-glow2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+}
+
+/* LAYOUT */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-top: 1rem;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: clamp(42px, 10vw, 72px);
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.logo-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(124,58,237,0.4);
+}
+
+/* PANEL */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: var(--border2); }
+
+/* FORM */
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 120px; }
+
+label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+input, textarea, select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 14px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+}
+
+#add-coin {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+textarea { resize: vertical; min-height: 70px; }
+
+select option { background: var(--bg2); }
+
+/* BUTTONS */
+btn, .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn:hover { background: var(--bg3); border-color: var(--accent2); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(124,58,237,0.3);
+}
+
+.btn-primary:hover {
+  background: var(--accent2);
+  box-shadow: 0 0 24px rgba(168,85,247,0.4);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.btn-danger {
+  color: var(--red);
+  border-color: rgba(239,68,68,0.3);
+}
+
+.btn-danger:hover { background: rgba(239,68,68,0.08); }
+
+.btn-green {
+  color: var(--green);
+  border-color: rgba(34,197,94,0.3);
+}
+
+.btn-green:hover { background: rgba(34,197,94,0.08); }
+
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.badge-open { background: rgba(234,179,8,0.15); color: var(--yellow); border: 1px solid rgba(234,179,8,0.3); }
+.badge-win  { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.badge-loss { background: rgba(239,68,68,0.12); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+/* TRADE CARD */
+.trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.coin-ticker {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.trade-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pnl-big {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.pnl-pos { color: var(--green); }
+.pnl-neg { color: var(--red); }
+
+.notes-list { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+.note-item {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(120,80,255,0.07);
+  line-height: 1.5;
+}
+.note-item:last-child { border-bottom: none; }
+.note-time {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(136,120,170,0.6);
+  margin-right: 6px;
+}
+
+/* STATS */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.stat-box:hover { border-color: var(--border2); }
+
+.stat-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.stat-num {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-num.accent { color: var(--accent2); }
+
+/* PERIOD TABS */
+.period-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ptab {
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ptab:hover { color: var(--text); border-color: var(--border2); }
+.ptab.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 12px rgba(124,58,237,0.3); }
+
+/* SECTION HEADER */
+.section-hdr {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-hdr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* SEARCH/FILTER ROW */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  opacity: 0.4;
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 1.75rem;
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  box-shadow: 0 0 60px rgba(124,58,237,0.2);
+}
+
+.modal-title {
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  color: var(--accent2);
+  margin-bottom: 1.25rem;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* TICKER TAPE */
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  margin-bottom: 2rem;
+}
+
+.ticker-inner {
+  display: flex;
+  gap: 40px;
+  white-space: nowrap;
+  animation: ticker 20s linear infinite;
+  width: max-content;
+}
+
+.ticker-item {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.ticker-item span { color: var(--accent2); margin-left: 4px; }
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card { animation: fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+  <div class="bg-wordmark">CONCLAVIO</div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow2"></div>
+</div>
+
+<div class="app">
+  <div class="header">
+    <div class="logo">CONCLAVIO</div>
+    <div class="logo-sub">Memecoin Journal &nbsp;·&nbsp; Track. Analyze. Win.</div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('add')">+ New Trade</button>
+    <button class="tab" onclick="showTab('list')">Journal</button>
+    <button class="tab" onclick="showTab('stats')">Stats</button>
+  </div>
+
+  <!-- ADD PANEL -->
+  <div class="panel active" id="panel-add">
+    <div class="card">
+      <div class="form-row">
+        <div class="field" style="flex:1.2">
+          <label>Coin ticker</label>
+          <input id="add-coin" placeholder="PEPE, DOGE, WIF..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Entry price</label>
+          <input id="add-price" type="number" placeholder="0.000001" step="any">
+        </div>
+      </div>
+      <div class="field">
+        <label>Σκέψεις / Thesis</label>
+        <textarea id="add-note" placeholder="Γιατί μπαίνεις; Τι βλέπεις στη chart; Ποιο το catalyst;"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="addTrade()">&#9654; ENTER TRADE</button>
+      </div>
+    </div>
+
+    <div id="open-section">
+      <div class="section-hdr">Ανοιχτές θέσεις</div>
+      <div id="open-list"></div>
+    </div>
+  </div>
+
+  <!-- LIST PANEL -->
+  <div class="panel" id="panel-list">
+    <div class="filter-row">
+      <input id="search" placeholder="Search coin..." style="flex:1;min-width:120px" oninput="renderList()">
+      <select id="filter" onchange="renderList()">
+        <option value="all">All trades</option>
+        <option value="open">Open</option>
+        <option value="closed">Closed</option>
+        <option value="win">Wins only</option>
+        <option value="loss">Losses only</option>
+      </select>
+    </div>
+    <div id="trade-list"></div>
+  </div>
+
+  <!-- STATS PANEL -->
+  <div class="panel" id="panel-stats">
+    <div class="period-tabs">
+      <button class="ptab active" onclick="setPeriod('all',this)">All time</button>
+      <button class="ptab" onclick="setPeriod('month',this)">This month</button>
+      <button class="ptab" onclick="setPeriod('week',this)">This week</button>
+      <button class="ptab" onclick="setPeriod('day',this)">Today</button>
+    </div>
+    <div id="stats-content"></div>
+  </div>
+</div>
+
+<!-- CLOSE MODAL -->
+<div class="modal-overlay" id="close-modal">
+  <div class="modal">
+    <div class="modal-title">CLOSE <span id="modal-coin-name"></span></div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Exit price</label>
+      <input type="number" id="close-price" step="any" placeholder="0.00">
+    </div>
+    <div class="field" style="margin-bottom:1.25rem">
+      <label>Exit note</label>
+      <textarea id="close-note" placeholder="Γιατί βγαίνεις; Stop loss, target, ή FOMO;"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="closeModal()">Άκυρο</button>
+      <button class="btn btn-primary" onclick="confirmClose()">&#9654; CLOSE POSITION</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTE MODAL -->
+<div class="modal-overlay" id="note-modal">
+  <div class="modal">
+    <div class="modal-title">NOTE <span id="note-modal-coin"></span></div>
+    <div class="field" style="margin-bottom:1.25rem">
+      <label>Σκέψη / παρατήρηση</label>
+      <textarea id="note-text" placeholder="Update, νέο catalyst, change of heart..." style="min-height:90px"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="closeNoteModal()">Άκυρο</button>
+      <button class="btn btn-primary" onclick="confirmNote()">&#9654; SAVE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let DB = JSON.parse(localStorage.getItem('conclavio_v1') || '{}');
+let activePeriod = 'all';
+let closingCoin = null;
+let notingCoin = null;
+
+function save() { localStorage.setItem('conclavio_v1', JSON.stringify(DB)); }
+
+function nowStr() {
+  return new Date().toLocaleString('el-GR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function showTab(t) {
+  document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', ['add','list','stats'][i] === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + t).classList.add('active');
+  if (t === 'add') renderOpenTrades();
+  if (t === 'list') renderList();
+  if (t === 'stats') renderStats();
+}
+
+function addTrade() {
+  const coin = document.getElementById('add-coin').value.trim().toUpperCase();
+  const price = parseFloat(document.getElementById('add-price').value);
+  const note = document.getElementById('add-note').value.trim();
+  if (!coin || isNaN(price)) { alert('Συμπλήρωσε coin και τιμή'); return; }
+  if (DB[coin] && DB[coin].status === 'open') { alert('Ανοιχτή θέση για ' + coin + ' υπάρχει ήδη'); return; }
+  DB[coin] = { status:'open', entry:price, entry_time:nowStr(), exit:null, exit_time:null, pnl:null, notes:[] };
+  if (note) DB[coin].notes.push({ time:nowStr(), text:'[Entry] ' + note });
+  save();
+  document.getElementById('add-coin').value = '';
+  document.getElementById('add-price').value = '';
+  document.getElementById('add-note').value = '';
+  renderOpenTrades();
+}
+
+function renderOpenTrades() {
+  const el = document.getElementById('open-list');
+  const open = Object.entries(DB).filter(([,t]) => t.status === 'open');
+  if (!open.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">🎯</div>Καμία ανοιχτή θέση<br><span style="font-size:11px;opacity:0.6">Πρόσθεσε το πρώτο σου trade</span></div>';
+    return;
+  }
+  el.innerHTML = open.map(([coin, t]) => `
+    <div class="card">
+      <div class="trade-header">
+        <div>
+          <span class="coin-ticker">${coin}</span>
+          <span class="badge badge-open" style="margin-left:10px">OPEN</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm" onclick="openNoteModal('${coin}')">+ NOTE</button>
+          <button class="btn btn-sm btn-green" onclick="openCloseModal('${coin}')">CLOSE ▶</button>
+        </div>
+      </div>
+      <div class="trade-meta">
+        <span>ENTRY <b style="color:var(--text)">${t.entry}</b></span>
+        <span>${t.entry_time}</span>
+      </div>
+      ${t.notes.length ? `<div class="notes-list">${t.notes.slice(-2).map(n => `<div class="note-item"><span class="note-time">${n.time}</span>${n.text}</div>`).join('')}</div>` : ''}
+    </div>`).join('');
+}
+
+function renderList() {
+  const el = document.getElementById('trade-list');
+  const q = (document.getElementById('search').value || '').toLowerCase();
+  const f = document.getElementById('filter').value;
+  let entries = Object.entries(DB).filter(([coin, t]) => {
+    if (q && !coin.toLowerCase().includes(q)) return false;
+    if (f === 'open' && t.status !== 'open') return false;
+    if (f === 'closed' && t.status !== 'closed') return false;
+    if (f === 'win' && (t.status !== 'closed' || t.pnl < 0)) return false;
+    if (f === 'loss' && (t.status !== 'closed' || t.pnl >= 0)) return false;
+    return true;
+  });
+  if (!entries.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div>Δεν βρέθηκαν trades</div>';
+    return;
+  }
+  el.innerHTML = entries.reverse().map(([coin, t]) => {
+    const pnlClass = t.pnl >= 0 ? 'pnl-pos' : 'pnl-neg';
+    const badge = t.status === 'open'
+      ? '<span class="badge badge-open">OPEN</span>'
+      : (t.pnl >= 0 ? '<span class="badge badge-win">WIN</span>' : '<span class="badge badge-loss">LOSS</span>');
+    return `<div class="card">
+      <div class="trade-header">
+        <div>
+          <span class="coin-ticker">${coin}</span>
+          <span style="margin-left:10px">${badge}</span>
+          ${t.status === 'closed' ? `<span class="pnl-big ${pnlClass}" style="margin-left:12px">${t.pnl >= 0 ? '+' : ''}${t.pnl.toFixed(2)}%</span>` : ''}
+        </div>
+        <div style="display:flex;gap:6px">
+          ${t.status === 'open' ? `<button class="btn btn-sm" onclick="openNoteModal('${coin}')">+ NOTE</button><button class="btn btn-sm btn-green" onclick="openCloseModal('${coin}')">CLOSE</button>` : ''}
+          <button class="btn btn-sm btn-danger" onclick="deleteTrade('${coin}')">✕</button>
+        </div>
+      </div>
+      <div class="trade-meta">
+        <span>ENTRY <b style="color:var(--text)">${t.entry}</b></span>
+        <span>${t.entry_time}</span>
+        ${t.status === 'closed' ? `<span>EXIT <b style="color:var(--text)">${t.exit}</b></span><span>${t.exit_time}</span>` : ''}
+      </div>
+      ${t.notes.length ? `<div class="notes-list">${t.notes.map(n => `<div class="note-item"><span class="note-time">${n.time}</span>${n.text}</div>`).join('')}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function deleteTrade(coin) {
+  if (!confirm('Διαγραφή ' + coin + ';')) return;
+  delete DB[coin]; save(); renderList(); renderOpenTrades(); updateTicker();
+}
+
+function openCloseModal(coin) {
+  closingCoin = coin;
+  document.getElementById('modal-coin-name').textContent = coin;
+  document.getElementById('close-price').value = '';
+  document.getElementById('close-note').value = '';
+  document.getElementById('close-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('close-modal').classList.remove('open'); closingCoin = null; }
+function confirmClose() {
+  const price = parseFloat(document.getElementById('close-price').value);
+  const note = document.getElementById('close-note').value.trim();
+  if (!closingCoin || isNaN(price)) { alert('Βάλε exit τιμή'); return; }
+  const t = DB[closingCoin];
+  const pnl = ((price - t.entry) / t.entry) * 100;
+  t.status = 'closed'; t.exit = price; t.exit_time = nowStr(); t.pnl = Math.round(pnl * 100) / 100;
+  if (note) t.notes.push({ time: nowStr(), text: '[Exit] ' + note });
+  save(); closeModal(); renderOpenTrades(); renderList(); updateTicker();
+}
+
+function openNoteModal(coin) {
+  notingCoin = coin;
+  document.getElementById('note-modal-coin').textContent = coin;
+  document.getElementById('note-text').value = '';
+  document.getElementById('note-modal').classList.add('open');
+}
+function closeNoteModal() { document.getElementById('note-modal').classList.remove('open'); notingCoin = null; }
+function confirmNote() {
+  const text = document.getElementById('note-text').value.trim();
+  if (!text || !notingCoin) return;
+  DB[notingCoin].notes.push({ time: nowStr(), text });
+  save(); closeNoteModal(); renderOpenTrades(); renderList();
+}
+
+function setPeriod(p, el) {
+  activePeriod = p;
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderStats();
+}
+
+function getStats() {
+  const closed = Object.entries(DB)
+    .filter(([, t]) => t.status === 'closed')
+    .map(([coin, t]) => ({ coin, pnl: t.pnl }));
+  if (!closed.length) return null;
+  const wins = closed.filter(t => t.pnl >= 0);
+  const losses = closed.filter(t => t.pnl < 0);
+  const avgWin = wins.length ? wins.reduce((s, t) => s + t.pnl, 0) / wins.length : 0;
+  const avgLoss = losses.length ? losses.reduce((s, t) => s + t.pnl, 0) / losses.length : 0;
+  const totalPnl = closed.reduce((s, t) => s + t.pnl, 0);
+  const best = closed.reduce((a, b) => b.pnl > a.pnl ? b : a);
+  const worst = closed.reduce((a, b) => b.pnl < a.pnl ? b : a);
+  return { total: closed.length, wins: wins.length, losses: losses.length, winRate: (wins.length / closed.length) * 100, avgWin, avgLoss, totalPnl, best, worst };
+}
+
+function renderStats() {
+  const el = document.getElementById('stats-content');
+  const s = getStats();
+  if (!s) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📊</div>Κλείσε μερικά trades πρώτα</div>';
+    return;
+  }
+  const pnlClass = s.totalPnl >= 0 ? 'pnl-pos' : 'pnl-neg';
+  const wrClass = s.winRate >= 50 ? 'pnl-pos' : 'pnl-neg';
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-lbl">Trades</div><div class="stat-num accent">${s.total}</div></div>
+      <div class="stat-box"><div class="stat-lbl">Win Rate</div><div class="stat-num ${wrClass}">${s.winRate.toFixed(1)}%</div></div>
+      <div class="stat-box"><div class="stat-lbl">Wins</div><div class="stat-num pnl-pos">${s.wins}</div></div>
+      <div class="stat-box"><div class="stat-lbl">Losses</div><div class="stat-num pnl-neg">${s.losses}</div></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-lbl">Avg Win</div><div class="stat-num pnl-pos">+${s.avgWin.toFixed(2)}%</div></div>
+      <div class="stat-box"><div class="stat-lbl">Avg Loss</div><div class="stat-num pnl-neg">${s.avgLoss.toFixed(2)}%</div></div>
+      <div class="stat-box"><div class="stat-lbl">Total PnL</div><div class="stat-num ${pnlClass}">${s.totalPnl >= 0 ? '+' : ''}${s.totalPnl.toFixed(2)}%</div></div>
+    </div>
+    <div class="section-hdr">Hall of fame / shame</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">🏆 BEST TRADE</span>
+        <div><span class="coin-ticker" style="font-size:15px">${s.best.coin}</span> <span class="pnl-pos pnl-big">+${s.best.pnl.toFixed(2)}%</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">💀 WORST TRADE</span>
+        <div><span class="coin-ticker" style="font-size:15px">${s.worst.coin}</span> <span class="pnl-neg pnl-big">${s.worst.pnl.toFixed(2)}%</span></div>
+      </div>
+    </div>`;
+}
+
+function updateTicker() {
+  const entries = Object.entries(DB);
+  if (!entries.length) {
+    const defaults = ['PEPE +420%','DOGE +69%','WIF -15%','BONK +200%','FLOKI +88%','SHIB -22%','TURBO +310%','MEME +55%'];
+    const doubled = [...defaults, ...defaults];
+    document.getElementById('ticker').innerHTML = doubled.map(d => `<span class="ticker-item">${d.split(' ')[0]}<span>${d.split(' ')[1]}</span></span>`).join('');
+    return;
+  }
+  const items = entries.map(([coin, t]) => {
+    if (t.status === 'open') return `<span class="ticker-item">${coin}<span style="color:var(--yellow)">OPEN</span></span>`;
+    const cls = t.pnl >= 0 ? 'color:var(--green)' : 'color:var(--red)';
+    return `<span class="ticker-item">${coin}<span style="${cls}">${t.pnl >= 0 ? '+' : ''}${t.pnl.toFixed(1)}%</span></span>`;
+  });
+  const doubled = [...items, ...items];
+  document.getElementById('ticker').innerHTML = doubled.join('');
+}
+
+// Close modals on overlay click
+document.getElementById('close-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('note-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeNoteModal(); });
+
+updateTicker();
+renderOpenTrades();
+</script>
+</body>
+</html>
